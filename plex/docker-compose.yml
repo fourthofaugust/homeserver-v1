@@ -1,0 +1,18 @@
+version: "3.8"
+
+name: plex
+
+services:
+  plex:
+    image: plexinc/pms-docker:latest
+    container_name: plex
+    network_mode: host
+    environment:
+      - PLEX_CLAIM=YOUR_PLEX_CLAIM_CODE
+      - TZ=America/New_York
+      - PLEX_UID=1000
+      - PLEX_GID=1000
+    volumes:
+      - /srv/media/Videos:/data
+      - /srv/docker/plex/config:/config
+    restart: unless-stopped
